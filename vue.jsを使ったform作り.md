@@ -282,7 +282,7 @@ new Vue({
     },
     computed: {
       contentCount() {
-        return this.contentLimitNum - this.content.value.length
+        return this.contentLimitNum - this.content.length
       },
     }
   }
