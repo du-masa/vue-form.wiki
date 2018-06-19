@@ -71,7 +71,8 @@ new Vue({
     el: '#form',
     data: function() {
       return {
-        name: ''
+        name: '',
+        content: ''
       }
     }
   }
@@ -113,6 +114,7 @@ new Vue({
     data: function() {
       return {
         name: '',
+        content: '',
         gender: 'male'
       }
     }
@@ -157,6 +159,7 @@ new Vue({
     data: function() {
       return {
         name: '',
+        content: '',
         gender: 'male',
         kind: 'kind1'
       }
@@ -272,6 +275,7 @@ new Vue({
       return {
         name: '',
         gender: 'male',
+        content: '',
         kind: 'kind1',
         contentLimitNum: 300
       }
