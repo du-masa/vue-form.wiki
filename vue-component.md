@@ -53,7 +53,6 @@ html記述は`template`タグに書いていきます。
   <button type="submit">
     送信
   </button>
-<
 </template>
 ```
 
