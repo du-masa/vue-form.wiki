@@ -319,3 +319,78 @@ v-bindの引数には、子のpropsに指定した名前を指定します。属
 ```
 
 これで、親から子にデータを伝えることができます。
+
+### 子からデータの変更を伝える
+
+親から子にデータを伝えるにはpropsを使いました。
+
+反対に子の値が変更されたことを親に伝えるには`$emit`というメソッドを利用します。
+`$emit`メソッドの第1引数には、親側で登録された独自のイベント名を指定します。
+第2引数以降には親に渡したいデータを指定します。
+
+これで親側に登録された独自イベントを着火できます。
+
+一方親側では、`v-on:独自イベント名` をコンポーネントのタグに指定しイベントを受け取ります。
+
+```html
+<!-- 子コンポーネント -->
+<template>
+  <button v-on:click="updateChildData">button</button>
+</template>
+
+<script>
+export default {
+  name: 'childComponent',
+  data: function() {
+    return {
+      childData1: false
+    }
+  }
+  methods: {
+    updateChildData: function() {
+      this.childData1 = !this.childData1
+      this.$emit('catch-update-child-data', this.childData1)
+    }
+  }
+}
+</script>
+
+```
+
+```html
+<!-- 親コンポーネント -->
+<template>
+  <child-componet v-on:catch-update-child-data="updateParentData"></child-componet>
+</template>
+
+<script>
+import childComponent from 'childComponent'
+export default {
+  data: function() {
+    return {
+      parentData1: false
+    }
+  }
+  methods: {
+    updateParentData: function(childData1) {
+      console.log('子コンポーネントの値が ' + childData1 + ' に変更されました')
+      this.parentData1 = childData1
+    }
+  },
+  components: {
+    'child-componet': childComponent
+  }
+}
+</script>
+
+```
+
+上記の例ではまず、
+子コンポーネントにあるボタンがクリックされたら`updateChildData`メソッドが実行されます。`updateChildData`メソッド内ではデータの更新と共に`$emit`メソッドを呼んでいます。第1引数は`'catch-update-child-data'`、第2引数はデータを更新した`childData1`です。
+
+これを親側では受け取れるようにしています。コンポーネントのタグにディレクティブで`v-on:catch-update-child-data`を指定しています。`catch-update-child-data`は子供側の`$emit`メソッドの第1引数で指定した名前と同じにします。
+
+そして、ディレクティブの属性値には`catch-update-child-data`イベントを受け取った後に実行したい処理を指定します。今回は`updateParentData`メソッドを指定しています。
+この場合、`updateParentData`メソッドの引数には`$emit`メソッドの第2引数以降に指定したデータが入ります。
+
+これで、子から親へのデータの伝播を実現できました。
